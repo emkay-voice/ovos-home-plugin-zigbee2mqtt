@@ -1,0 +1,48 @@
+# <img src='icon.png' card_color='#FFC135' width='50' height='50' style='vertical-align:bottom'/> ovos-home-plugin-zigbee2mqtt
+
+[Zigbee2MQTT](https://www.zigbee2mqtt.io) as one brand of the one home for OpenVoiceOS, [ovos-PHAL-plugin-home](https://github.com/emkay-voice/ovos-PHAL-plugin-home): Zigbee lights, plugs, blinds, radiator valves, sensors and remotes – without the vendors' bridges – and the scenes of Zigbee2MQTT's groups.
+
+Made for [Emkay](https://emkay.ai), and works on any OVOS with the home plugin.
+
+**All in the house.** The MQTT broker Zigbee2MQTT already uses, in your house. The brand follows the devices' messages as they come.
+
+## Connecting
+
+On the control panel's page **Home**, in the form **Connect a brand**: choose Zigbee2MQTT and fill in the broker's address (`192.168.1.5`, or `192.168.1.5:1884` for another port), and its user and password if it has one. They are kept in the house, never in `mycroft.conf`.
+
+If Zigbee2MQTT doesn't use the topic `zigbee2mqtt`, put its `base_topic` in the brand's settings.
+
+## Rooms
+
+Zigbee2MQTT's own way to structure names is a slash: a device called `Stue/Loftlampe` is *Loftlampe* in the room *Stue*, merged with other brands' rooms of the same name. Devices without a slash get their room on the page **Home**.
+
+## What comes along
+
+What each device *exposes*:
+
+| Zigbee2MQTT | The home |
+|---|---|
+| light | on/off, brightness, warmth (mired ↔ Kelvin) and colour |
+| switch, plug | on/off (a plug or socket is an outlet) |
+| cover | position |
+| climate (radiator valves) | temperature, the temperature to heat to, heat/auto/off |
+| fan | on/off |
+| temperature, humidity, illuminance, CO2, PM2.5, power, energy, battery | readings |
+| contact, occupancy, water leak, smoke | open/closed, movement, leak, smoke – with events |
+| action (remotes, buttons) | button pressed: press, double, long, released – `brightness_up_hold` is the button *brightness_up*, held |
+| scenes of groups | scenes |
+| availability | when a device goes away and comes back |
+
+For a device with more than one light or switch (a 2-gang switch), the first comes along.
+
+**Never:** locks, and covers whose description says garage door or gate – opening the house by voice is left to Zigbee2MQTT itself.
+
+## Tested
+
+Against a real Mosquitto broker with a stand-in for Zigbee2MQTT that publishes its device list and does what `/set` says: connecting from the page, the home, lights, blinds, changes coming back, and group scenes. The tests run on device lists shaped as Zigbee2MQTT 2.x publishes them. Reports from real Zigbee networks are very welcome in the issues.
+
+## License
+
+Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
+
+The Zigbee2MQTT logo belongs to the Zigbee2MQTT project. It is shown only to say what this plugin works with, taken from [zigbee2mqtt.io](https://github.com/Koenkk/zigbee2mqtt.io); this plugin is not made or endorsed by them.
