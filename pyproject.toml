@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-home-plugin-zigbee2mqtt"
-version = "0.1.0a1"
+version = "0.1.0a2"
 description = "Zigbee2MQTT as a brand of ovos-PHAL-plugin-home: Zigbee lights, sensors, buttons and group scenes in the one home, over your own MQTT broker, all in the house. Made for Emkay."
 readme = "README.md"
 license = {text = "Apache-2.0"}

@@ -1,4 +1,4 @@
-# <img src='icon.png' card_color='#FFC135' width='50' height='50' style='vertical-align:bottom'/> ovos-home-plugin-zigbee2mqtt
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-home-plugin-zigbee2mqtt/main/icon.png' card_color='#FFC135' width='50' height='50' style='vertical-align:bottom'/> ovos-home-plugin-zigbee2mqtt
 
 [Zigbee2MQTT](https://www.zigbee2mqtt.io) as one brand of the one home for OpenVoiceOS, [ovos-PHAL-plugin-home](https://github.com/emkay-voice/ovos-PHAL-plugin-home): Zigbee lights, plugs, blinds, radiator valves, sensors and remotes – without the vendors' bridges – and the scenes of Zigbee2MQTT's groups.
 
