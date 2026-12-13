@@ -41,6 +41,10 @@ For a device with more than one light or switch (a 2-gang switch), the first com
 
 Against a real Mosquitto broker with a stand-in for Zigbee2MQTT that publishes its device list and does what `/set` says: connecting from the page, the home, lights, blinds, changes coming back, and group scenes. The tests run on device lists shaped as Zigbee2MQTT 2.x publishes them. Reports from real Zigbee networks are very welcome in the issues.
 
+## Questions and ideas
+
+Ask, share an idea or show what you made in [Smart home](https://github.com/orgs/emkay-voice/discussions/categories/smart-home) in Emkay's discussions – reading needs no account. Something that doesn't work goes in this repo's [issues](https://github.com/emkay-voice/ovos-home-plugin-zigbee2mqtt/issues).
+
 ## License
 
 Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
