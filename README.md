@@ -28,6 +28,7 @@ What each device *exposes*:
 | climate (radiator valves) | temperature, the temperature to heat to, heat/auto/off |
 | fan | on/off |
 | temperature, humidity, illuminance, CO2, PM2.5, power, energy, battery | readings |
+| soil_moisture (a soil sensor) | a plant, with its soil |
 | contact, occupancy, water leak, smoke | open/closed, movement, leak, smoke – with events |
 | action (remotes, buttons) | button pressed: press, double, long, released – `brightness_up_hold` is the button *brightness_up*, held |
 | scenes of groups | scenes |

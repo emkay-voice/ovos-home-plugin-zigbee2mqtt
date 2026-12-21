@@ -176,3 +176,13 @@ def test_events(home):
     assert bus.last("ovos.home.event").data["data"] == {"button": "brightness_up", "action": "long"}
     send(p, brand, "Stue/Loftlampe/availability", {"state": "offline"})
     assert wait(lambda: bus.last("ovos.home.event").data["type"] == "device.unavailable")
+
+
+def test_a_soil_sensor_is_a_plant():
+    from devices import numeric
+    soil = {"ieee_address": "0xa4c138000000soil", "type": "EndDevice", "friendly_name": "Stue/Monstera", "supported": True,
+            "definition": {"vendor": "TuYa", "model": "TS0601_soil", "description": "Soil sensor",
+                           "exposes": [numeric("soil_moisture", "%"), numeric("temperature", "°C"), numeric("battery", "%")]}}
+    home, _ = build_home(DEVICES + [soil], GROUPS)
+    plant = next(x for x in home.devices if x.name == "Monstera")
+    assert plant.kind == "plant" and {"soil_moisture", "temperature", "battery"} <= set(plant.capabilities)
