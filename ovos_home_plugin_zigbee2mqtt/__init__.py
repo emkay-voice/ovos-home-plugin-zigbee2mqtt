@@ -25,7 +25,7 @@ from ovos_utils.log import LOG
 #: numeric exposes -> the contract's state field
 NUMERIC = {"temperature": "temperature", "humidity": "humidity", "battery": "battery", "power": "power",
            "energy": "energy", "illuminance_lux": "illuminance", "illuminance": "illuminance", "co2": "co2",
-           "pm25": "pm25", "voc": "voc"}
+           "pm25": "pm25", "voc": "voc", "soil_moisture": "soil_moisture"}
 #: binary exposes -> (state field, capability)
 BINARY = {"contact": ("open", "contact"), "occupancy": ("motion", "motion"), "presence": ("motion", "motion"),
           "water_leak": ("leak", "leak"), "smoke": ("smoke", "smoke")}
@@ -152,7 +152,8 @@ def read_device(dev: dict) -> Optional[dict]:
     if not caps:
         return None
     if kind is None:
-        kind = "button" if caps.keys() == {"button"} or caps.keys() == {"button", "battery"} else "sensor"
+        kind = "button" if caps.keys() == {"button"} or caps.keys() == {"button", "battery"} else \
+            "plant" if "soil_moisture" in caps else "sensor"           # a soil sensor stands in a pot
     return {"kind": kind, "capabilities": caps, "props": props, "set": sets}
 
 
