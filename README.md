@@ -8,9 +8,45 @@ Made for [Emkay](https://emkay.ai), and works on any OVOS with the home plugin.
 
 ## Connecting
 
-On the control panel's page **Home**, in the form **Connect a brand**: choose Zigbee2MQTT and fill in the broker's address (`192.168.1.5`, or `192.168.1.5:1884` for another port), and its user and password if it has one. They are kept in the house, never in `mycroft.conf`.
+On the control panel's page **Home**, in the form **Connect a brand**: choose Zigbee2MQTT and fill in the broker's address (`192.168.1.5`, or `192.168.1.5:1884` for another port), and its user and password if it has one. They are then kept in the house, not in `mycroft.conf`.
 
-If Zigbee2MQTT doesn't use the topic `zigbee2mqtt`, put its `base_topic` in the brand's settings.
+If Zigbee2MQTT doesn't use the topic `zigbee2mqtt`, set `base_topic`, below.
+
+## Without the control panel
+
+The settings are in `~/.config/mycroft/mycroft.conf`, under `PHAL` → `ovos-PHAL-plugin-home` → `brands` → `zigbee2mqtt`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `host` | not set | The MQTT broker's address |
+| `port` | `1883` | The broker's port |
+| `username` | not set | If the broker wants one |
+| `password` | not set | And its password |
+| `base_topic` | `"zigbee2mqtt"` | The topic Zigbee2MQTT uses |
+| `wait` | `10` | Seconds to wait for the list of devices when it connects |
+| `enabled` | `true` | The brand itself. `false` turns it off |
+
+For example, a broker with a login:
+
+```json
+{
+  "PHAL": {
+    "ovos-PHAL-plugin-home": {
+      "brands": {
+        "zigbee2mqtt": {
+          "host": "192.168.1.5",
+          "username": "emkay",
+          "password": "YOUR-PASSWORD"
+        }
+      }
+    }
+  }
+}
+```
+
+If `mycroft.conf` already has a `PHAL` part, put this inside it. Restart OpenVoiceOS afterwards.
+
+What is in the file wins over what was filled in on the page.
 
 ## Rooms
 
