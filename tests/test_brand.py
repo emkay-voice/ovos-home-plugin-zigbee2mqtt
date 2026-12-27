@@ -186,3 +186,17 @@ def test_a_soil_sensor_is_a_plant():
     home, _ = build_home(DEVICES + [soil], GROUPS)
     plant = next(x for x in home.devices if x.name == "Monstera")
     assert plant.kind == "plant" and {"soil_moisture", "temperature", "battery"} <= set(plant.capabilities)
+
+
+def test_the_real_client_takes_what_the_brand_gives_it():
+    """Made, but not connected: the other tests have a broker of their own, so a new aiomqtt
+    that wants its settings another way (3.0 does) wouldn't be noticed."""
+    from ovos_home_plugin_zigbee2mqtt import Broker
+
+    async def go():
+        broker = Broker({"host": "127.0.0.1:1", "username": "u", "password": "p"})
+        with pytest.raises(Exception) as e:
+            await broker.connect()
+        return e.value
+    import aiomqtt
+    assert isinstance(asyncio.run(go()), aiomqtt.MqttError)      # nobody there, and not a TypeError
